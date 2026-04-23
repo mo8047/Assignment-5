@@ -7,6 +7,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { NgFor, NgIf, CurrencyPipe } from '@angular/common';
 import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot } from 'firebase/firestore';
 import { TransactionService } from '../../services/transaction';
+import { getApps, initializeApp } from 'firebase/app';
 
 const firebaseConfig = {
   apiKey: "AIzaSyAmgQ7Bh415L2gZkSzjKoJpURhRe7fYkBw",
