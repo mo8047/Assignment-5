@@ -1,0 +1,31 @@
+.container {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.summary-cards {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.summary-cards mat-card {
+  flex: 1;
+  min-width: 200px;
+}
+
+.income { border-left: 4px solid green; }
+.expense { border-left: 4px solid red; }
+.balance { border-left: 4px solid blue; }
+
+.category-item, .tx-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.income { color: green; }
+.expense { color: red; }

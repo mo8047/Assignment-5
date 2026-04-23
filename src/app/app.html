@@ -1,0 +1,11 @@
+<mat-toolbar color="primary" *ngIf="auth.currentUser$ | async">
+  <span>Expense Tracker</span>
+  <span class="spacer"></span>
+  <a mat-button routerLink="/dashboard">Dashboard</a>
+  <a mat-button routerLink="/transactions">Transactions</a>
+  <a mat-button routerLink="/categories">Categories</a>
+  <a mat-button routerLink="/budget">Budget</a>
+  <button mat-button (click)="auth.logout()">Logout</button>
+</mat-toolbar>
+
+<router-outlet />

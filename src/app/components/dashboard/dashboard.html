@@ -1,0 +1,45 @@
+<div class="container">
+  <h1>Dashboard</h1>
+
+  <div class="summary-cards">
+    <mat-card class="income">
+      <mat-card-header><mat-card-title>Total Income</mat-card-title></mat-card-header>
+      <mat-card-content><h2>{{ totalIncome() | currency }}</h2></mat-card-content>
+    </mat-card>
+
+    <mat-card class="expense">
+      <mat-card-header><mat-card-title>Total Expenses</mat-card-title></mat-card-header>
+      <mat-card-content><h2>{{ totalExpenses() | currency }}</h2></mat-card-content>
+    </mat-card>
+
+    <mat-card class="balance">
+      <mat-card-header><mat-card-title>Balance</mat-card-title></mat-card-header>
+      <mat-card-content><h2>{{ balance() | currency }}</h2></mat-card-content>
+    </mat-card>
+  </div>
+
+  <mat-card>
+    <mat-card-header><mat-card-title>Spending by Category</mat-card-title></mat-card-header>
+    <mat-card-content>
+      <div *ngIf="categoryTotals().length === 0">No expense data yet.</div>
+      <div class="category-list">
+        <div class="category-item" *ngFor="let c of categoryTotals()">
+          <span class="category-name">{{ c.category }}</span>
+          <span class="category-amount">{{ c.amount | currency }}</span>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card>
+    <mat-card-header><mat-card-title>Recent Transactions</mat-card-title></mat-card-header>
+    <mat-card-content>
+      <div *ngIf="transactions().length === 0">No transactions yet.</div>
+      <div class="tx-item" *ngFor="let t of transactions().slice(0, 5)">
+        <span>{{ t.date }}</span>
+        <span>{{ t.category }}</span>
+        <span [class]="t.type">{{ t.type === 'income' ? '+' : '-' }}{{ t.amount | currency }}</span>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
